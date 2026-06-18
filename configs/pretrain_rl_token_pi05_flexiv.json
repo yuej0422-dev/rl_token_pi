@@ -1,0 +1,29 @@
+{
+  "policy": {
+    "type": "pi05",
+    "pretrained_path": "/path/to/pi05_pretrained",
+    "freeze_vla": true
+  },
+  "dataset": {
+    "demo_path": "/path/to/flexiv_demos",
+    "language_instruction": "insert the plug into the socket"
+  },
+  "rl_token": {
+    "hidden_dim": 1024,
+    "token_dim": 256,
+    "num_layers": 2,
+    "num_heads": 4,
+    "target_token_std": 0.5,
+    "lambda_std": 0.01
+  },
+  "train": {
+    "batch_size": 32,
+    "num_steps": 5000,
+    "learning_rate": 1e-4,
+    "weight_decay": 1e-5,
+    "grad_clip": 10.0,
+    "save_interval": 1000,
+    "log_interval": 10
+  },
+  "output_dir": "outputs/pretrain/pi05_rl_token_flexiv"
+}

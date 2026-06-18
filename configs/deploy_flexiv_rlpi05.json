@@ -1,0 +1,64 @@
+{
+  "policy": {
+    "type": "pi05_rlt",
+    "pretrained_path": "/path/to/pi05_pretrained",
+    "rl_token_encoder_path": "outputs/pretrain/pi05_rl_token_flexiv/final.pt",
+    "checkpoint_path": "outputs/train/pi05_rlt_flexiv/latest.pt",
+
+    "freeze_vla": true,
+    "freeze_rl_token_encoder": true,
+
+    "vla_hidden_dim": 1024,
+    "vla_action_dim": 7,
+    "vla_horizon": 16,
+    "rl_token_dim": 256,
+
+    "action_dim": 7,
+    "proprio_dim": 14,
+    "rl_chunk_len": 8,
+    "execute_prefix": 4
+  },
+
+  "env": {
+    "robot_sn": "Rizon4s-063274",
+    "control_hz": 20,
+    "embodiment_config_path": "/home/dx/jy/rl_token_pi/configs/flexiv_rizon4s_embodiment.json",
+    "sim_mode": false,
+    "language_instruction": "insert the plug into the socket"
+  },
+
+  "camera": {
+    "camera_0": {
+      "model": "L515",
+      "rgb_shape": [960, 540],
+      "SN_id": "f1421862"
+    },
+    "camera_1": {
+      "model": "D405",
+      "rgb_shape": [640, 480],
+      "SN_id": "218622271979"
+    },
+    "camera_2": {
+      "model": "D405",
+      "rgb_shape": [640, 480],
+      "SN_id": "409122272714"
+    }
+  },
+
+  "action": {
+    "max_delta_xyz": 0.02,
+    "max_delta_rot": 0.05,
+    "max_gripper_delta": 1.0
+  },
+
+  "safety": {
+    "enabled": true,
+    "workspace_limits": {
+      "x": [-1.0, 1.0],
+      "y": [-1.0, 1.0],
+      "z": [-0.5, 1.5]
+    }
+  },
+
+  "output_dir": "outputs/deploy/pi05_rlt_flexiv"
+}

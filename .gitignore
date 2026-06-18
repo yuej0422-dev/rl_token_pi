@@ -1,0 +1,7 @@
+ckpt/
+outputs/
+logs/
+__pycache__/
+*.pyc
+*.egg-info/
+.eggs/

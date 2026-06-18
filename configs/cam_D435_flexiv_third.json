@@ -1,0 +1,12 @@
+{
+    "cam_model": "L515",
+    "cam_rgb_shape": [
+        960,
+        540
+    ],
+    "cam_depth_shape": [
+        640,
+        480
+    ],
+    "SN_id": "f1421862"
+}

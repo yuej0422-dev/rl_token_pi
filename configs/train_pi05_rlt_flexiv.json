@@ -1,0 +1,131 @@
+{
+  "policy": {
+    "type": "pi05_rlt",
+    "pretrained_path": "/path/to/pi05_pretrained",
+    "rl_token_encoder_path": "outputs/pretrain/pi05_rl_token_flexiv/final.pt",
+    "freeze_vla": true,
+    "freeze_rl_token_encoder": true,
+
+    "vla_hidden_dim": 1024,
+    "vla_action_dim": 7,
+    "vla_horizon": 16,
+
+    "actor": {
+      "type": "gaussian_chunk_actor",
+      "hidden_dim": 256,
+      "num_layers": 2,
+      "fixed_std": 0.05
+    },
+
+    "critic": {
+      "type": "twin_q_chunk_critic",
+      "hidden_dim": 256,
+      "num_layers": 2
+    }
+  },
+
+  "env": {
+    "robot_sn": "Rizon4s-063274",
+    "control_hz": 10,
+    "camera_config": {},
+    "language_instruction": "insert the plug into the socket",
+    "sim_mode": true,
+    "max_episode_steps": 1000
+  },
+
+  "action": {
+    "action_dim": 7,
+    "components": ["dx", "dy", "dz", "droll", "dpitch", "dyaw", "gripper"],
+    "frame": "eef_delta",
+    "vla_horizon": 16,
+    "rl_chunk_len": 50,
+    "execute_prefix": 4,
+    "store_stride": 1,
+    "clip_action": true,
+    "max_delta_xyz": 0.02,
+    "max_delta_rot": 0.05,
+    "max_gripper_delta": 1.0
+  },
+
+  "rl": {
+    "algorithm": "td3_style_rlt",
+    "actor_lr": 3e-4,
+    "critic_lr": 3e-4,
+    "gamma": 0.99,
+    "tau": 0.005,
+    "batch_size": 256,
+    "policy_delay": 2,
+    "utd_ratio": 4,
+    "lambda_bc": 0.1,
+    "reference_dropout": 0.5,
+    "target_policy_noise": 0.05,
+    "target_noise_clip": 0.15,
+    "grad_clip": 10.0,
+    "warmup_episodes": 20,
+    "start_learning_after_steps": 500
+  },
+
+  "replay": {
+    "capacity": 100000,
+    "store_raw_obs": true,
+    "store_rl_token": false,
+    "sample_ratio": {
+      "rl_online": 0.5,
+      "human_intervention": 0.3,
+      "vla_warmup": 0.2
+    },
+    "min_size_before_train": 500
+  },
+
+  "reward": {
+    "mode": "sparse_terminal_human_label",
+    "success_reward": 1.0,
+    "failure_reward": 0.0,
+    "timeout_reward": 0.0,
+    "dense_reward_enabled": false
+  },
+
+  "phase_control": {
+    "mode": "manual_switch_first",
+    "base_vla_before_critical_phase": true,
+    "rl_policy_after_switch": true,
+    "train_only_after_switch": true,
+    "store_only_critical_phase": true,
+    "terminal_label_required": true
+  },
+
+  "hil": {
+    "enabled": true,
+    "device": "keyboard",
+    "intervention_overwrites_policy": true,
+    "intervention_replaces_reference_action": true,
+    "success_failure_label_required": true
+  },
+
+  "safety": {
+    "enabled": true,
+    "max_delta_xyz": 0.02,
+    "max_delta_rot": 0.05,
+    "max_gripper_delta": 1.0,
+    "workspace_limits": {
+      "x": [-1.0, 1.0],
+      "y": [-1.0, 1.0],
+      "z": [-0.5, 1.5]
+    }
+  },
+
+  "sync": {
+    "send_interval": 10,
+    "max_queue_size": 100
+  },
+
+  "logging": {
+    "use_wandb": false,
+    "project": "rl_token_pi",
+    "run_name": "pi05_rlt_flexiv",
+    "log_interval": 10,
+    "save_interval": 1000
+  },
+
+  "output_dir": "outputs/train/pi05_rlt_flexiv"
+}

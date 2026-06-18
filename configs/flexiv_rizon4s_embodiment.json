@@ -1,0 +1,33 @@
+{
+    "control_frequency": 20,
+    "robot_setup": {
+        "num": 1,
+        "robot_arm": {
+            "model": [
+                "flexiv_rizon4s"
+            ]
+        }
+    },
+    "sensor": {
+        "cameras": {
+            "num": 3,
+            "camera_0": {
+                "config_path": "/home/dx/jy/rl_token_pi/configs/cam_D435_flexiv_third.json",
+                "crop": {
+                    "top_fraction": 0.3333333333333333,
+                    "left_fraction": 0.25
+                }
+            },
+            "camera_1": {
+                "config_path": "/home/dx/jy/rl_token_pi/configs/cam_D405_front.json"
+            },
+            "camera_2": {
+                "config_path": "/home/dx/jy/rl_token_pi/configs/cam_D405_behind.json"
+            }
+        },
+        "joint_position_sensor": true,
+        "joint_velocity_sensor": false,
+        "joint_torque_sensor": false
+    },
+    "model_weight_config": "/home/teleai/Code/Agent_deploy/config/pi0_inference_config.json"
+}
